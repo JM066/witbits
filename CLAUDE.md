@@ -1,10 +1,21 @@
 # CLAUDE.md
 
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 ## Project
 
 **Witbits** is a Vite + React 19 + TypeScript app (React Router, TanStack Query, react-hook-form) backed by Supabase, styled with Tailwind CSS v4 and CSS Modules.
 
 Scripts: `npm run dev`, `npm test`, `npm run type-check`, `npm run lint`, `npm run build`.
+
+## Commands
+
+- Single test file: `npx vitest run src/App.test.tsx`
+- Single test by name: `npx vitest run -t "recovers and renders"`
+- Watch mode: `npm run test:watch`
+- Node version is pinned in `.nvmrc`.
+
+Path aliases (`vite.config.js` + `tsconfig.json`): `@/` → `src/`, plus `@components`, `@hooks`, `@api`, `@shared`.
 
 ## Styling
 
@@ -36,3 +47,36 @@ Button/
 ```
 
 Import components by folder: `@/shared/components/Button`.
+
+## Data flow
+
+`src/api/*` → `src/hooks/api/*` → components.
+
+- `src/api/*`: plain async functions that call Supabase and `throw new Error(...)` on failure. They take an optional `signal` and forward it with `.abortSignal(signal)`.
+- `src/hooks/api/*`: TanStack Query hooks wrapping those functions. Query keys: `["cards"]`, `["my-likes"]`.
+- `src/lib/supabase.ts`: the single Supabase client. Its custom `fetch` adds an 8s timeout to every request, so API functions should not add their own.
+- QueryClient defaults are in `src/main.tsx` (`retry: 1`, `staleTime` 30 min).
+- Errors: `useCards` throws to the error boundary in `App.tsx` (`ErrorFallback` with Retry) only when there is no cached data.
+- `EventCard` is an ambient global type in `src/data.d.ts` (no import needed).
+
+## Supabase
+
+- Env vars go in `.env.local`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (publishable key only, never the secret/service_role key).
+- `supabase/schema.sql` is the source of truth for tables, RLS policies and triggers. Apply schema changes to the live project **and** record them in `schema.sql`.
+- `supabase/seed.sql` is a small fixed sample for fresh databases, not a copy of production. Production content is edited in the Supabase dashboard.
+- `cards`: read-only for clients (RLS select only).
+- Likes: one row per user per card in `card_likes` (RLS: users read/insert/delete only their own). `cards.likes` is kept in sync by the `sync_card_likes` trigger. Clients must never write `cards.likes`.
+- Users are signed in anonymously and lazily, on the first like (`ensureSession` in `src/api/likes.ts`). Anonymous users have the `authenticated` role, so policies for real-account-only data must also check `auth.jwt() ->> 'is_anonymous'`.
+- Like toggling is optimistic (`useToggleLike`): `onMutate` cancels in-flight queries and patches the cache, `onError` rolls back, `onSettled` refetches.
+
+## Testing
+
+Vitest + jsdom + Testing Library + MSW (`src/setupTests.js`).
+
+- MSW has no default handlers and `onUnhandledRequest: "error"`; each test registers what it needs with `server.use(...)`.
+- Tests use a fake Supabase URL `http://supabase.test` (set in `vite.config.js`), e.g. `http://supabase.test/rest/v1/cards`.
+- `public/images.json` is the card fixture.
+
+## Routing
+
+`src/AppRoutes.tsx`: `Layout` (header + `<Outlet />`) wraps `/` (`App`, the card catalog) and `/profile` (lazy-loaded). `react-hook-form` is only used by the Profile page; `vite.config.js` keeps it out of the vendor chunk so it ships with that route.
