@@ -24,10 +24,9 @@ dist-ssr
 *.sln
 *.sw?
 
-# Environment variables / secrets (keep the template)
+# Environment variables / secrets
 .env
 .env.*
-!.env.example
 
 # Local tool config (contains Supabase project ref)
 .mcp.json

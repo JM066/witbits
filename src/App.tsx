@@ -1,4 +1,6 @@
 import { useCards } from "@/hooks/api/useCards";
+import { useMyLikes, useToggleLike } from "@/hooks/api/useLikes";
+import LikeButton from "@/components/views/LikeButton";
 import Image from "@/shared/components/Image";
 import Content from "@/components/views/Content";
 import Card from "@/shared/components/Card";
@@ -17,6 +19,8 @@ const LOADING_CARD_COUNT = 10;
 
 const CardCatalog = () => {
   const { data: cards = [], isLoading } = useCards();
+  const { data: likedIds } = useMyLikes();
+  const { mutate: toggleLike } = useToggleLike();
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const selectedCard = useMemo(
@@ -40,11 +44,19 @@ const CardCatalog = () => {
             title={card.title}
             description={card.description ?? ""}
             categories={card.categories}
-            likes={card.likes}
+            action={
+              <LikeButton
+                cardId={card.id}
+                cardTitle={card.title}
+                likes={card.likes}
+                liked={likedIds?.has(card.id) ?? false}
+                onToggle={toggleLike}
+              />
+            }
           />
         </Card>
       )),
-    [cards],
+    [cards, likedIds, toggleLike],
   );
 
   return (

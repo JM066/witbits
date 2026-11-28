@@ -1,19 +1,17 @@
-import { memo } from "react";
+import { memo, type ReactNode } from "react";
 import classNames from "classnames";
 import styles from "./Content.module.css";
 import Text from "@/shared/components/Text";
-
-const compactNumber = new Intl.NumberFormat("en", { notation: "compact" });
 
 interface Props {
   title: string;
   description: string;
   categories: string[];
-  likes: number;
+  action?: ReactNode;
   className?: string;
 }
 
-function Content({ title, description, categories, likes, className }: Props) {
+function Content({ title, description, categories, action, className }: Props) {
   return (
     <div className={classNames(styles.content, className)}>
       <Text as="h2" size="heading" text={title} />
@@ -30,16 +28,7 @@ function Content({ title, description, categories, likes, className }: Props) {
             </li>
           ))}
         </ul>
-        <p className={styles.likes}>
-          {/* Compact count for sighted users, exact count for screen readers. */}
-          <span aria-hidden="true">
-            <span className={styles.heart}>♥</span>{" "}
-            {compactNumber.format(likes)}
-          </span>
-          <span className="visually-hidden">
-            {likes.toLocaleString("en")} likes
-          </span>
-        </p>
+        {action}
       </div>
     </div>
   );

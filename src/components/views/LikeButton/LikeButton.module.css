@@ -1,0 +1,20 @@
+@reference "../../../index.css";
+
+/* relative + z-10 lifts the button above the card's full-size select overlay. */
+.button {
+  @apply relative z-10 -m-2 inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-lg
+         border-none bg-transparent p-2 text-sm font-semibold text-subtle tabular-nums
+         hover:bg-primary/20;
+}
+
+.button:focus-visible {
+  @apply outline-2 outline-offset-2 outline-dark;
+}
+
+.heart {
+  @apply text-muted;
+}
+
+.heart.liked {
+  @apply text-accent;
+}

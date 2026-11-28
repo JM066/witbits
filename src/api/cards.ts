@@ -6,16 +6,16 @@ const CARD_COLUMNS =
 export async function getCards({
   signal,
 }: { signal?: AbortSignal } = {}): Promise<EventCard[]> {
-  const { data, error } = await supabase
+  let query = supabase
     .from("cards")
     .select(CARD_COLUMNS)
-    .order("sort_order", { ascending: true })
-    // Merge TanStack's cancellation signal with a hard timeout ceiling
-    .abortSignal(
-      signal
-        ? AbortSignal.any([signal, AbortSignal.timeout(8000)])
-        : AbortSignal.timeout(8000),
-    );
+    .order("sort_order", { ascending: true });
+
+  // TanStack's signal cancels the request when it's no longer needed;
+  // the timeout lives in the Supabase client (src/lib/supabase.ts).
+  if (signal) query = query.abortSignal(signal);
+
+  const { data, error } = await query;
 
   if (error) {
     throw new Error(`Failed to fetch cards: ${error.message}`);

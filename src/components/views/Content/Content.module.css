@@ -20,11 +20,3 @@
 .tag {
   @apply rounded-full bg-primary/40 px-2.5 py-0.5 text-xs font-medium text-dark capitalize;
 }
-
-.likes {
-  @apply m-0 shrink-0 text-sm font-semibold text-subtle tabular-nums;
-}
-
-.heart {
-  @apply text-accent;
-}

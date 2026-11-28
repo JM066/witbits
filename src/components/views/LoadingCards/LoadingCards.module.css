@@ -1,6 +1,5 @@
 @reference "../../../index.css";
 
-/* Mirrors Card + Content so the grid doesn't jump when real cards arrive. */
 .image {
   @apply aspect-3/2;
 }
