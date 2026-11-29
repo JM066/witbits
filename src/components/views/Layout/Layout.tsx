@@ -1,4 +1,5 @@
 import { Link, Outlet } from "react-router";
+import AccountNav from "@/components/views/AccountNav";
 import Header from "@/components/views/Header";
 import Text from "@/shared/components/Text";
 import styles from "./Layout.module.css";
@@ -19,6 +20,7 @@ const Layout = () => {
             text="The most famous card store that nobody has ever heard of"
           />
         </div>
+        <AccountNav />
       </Header>
       <main className={styles.main}>
         {/* Active page renders here - header stays mounted, pages unmount on navigation */}

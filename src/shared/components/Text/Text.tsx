@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { ElementType, memo, type HTMLAttributes } from "react";
+import { ElementType, memo, type HTMLAttributes, type Ref } from "react";
 import styles from "./Text.module.css";
 
 interface Props extends HTMLAttributes<HTMLElement> {
@@ -11,6 +11,7 @@ interface Props extends HTMLAttributes<HTMLElement> {
   align?: "start" | "center" | "end";
   as?: ElementType;
   className?: string;
+  ref?: Ref<HTMLElement>;
 }
 
 function Text({

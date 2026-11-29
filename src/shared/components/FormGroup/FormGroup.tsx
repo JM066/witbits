@@ -1,4 +1,4 @@
-import { ReactNode, useEffect } from "react";
+import { ReactNode } from "react";
 import {
   useForm,
   UseFormProps,
@@ -16,7 +16,6 @@ interface Props<TFormValues extends FieldValues> {
   onSubmit: SubmitHandler<TFormValues>;
   options?: UseFormProps<TFormValues>;
   className?: string;
-  resetOnSubmit?: boolean;
 }
 
 function FormGroup<TFormValues extends FieldValues>({
@@ -24,20 +23,24 @@ function FormGroup<TFormValues extends FieldValues>({
   onSubmit,
   options,
   className,
-  resetOnSubmit = false,
 }: Props<TFormValues>) {
   const methods = useForm<TFormValues>(options);
-  const { reset, formState } = methods;
-
-  useEffect(() => {
-    if (resetOnSubmit && formState.isSubmitSuccessful) {
-      reset();
+  // A rejected onSubmit becomes a form-level error, shown by
+  // <FormGroup.Error name="root.server" />.
+  const submit = methods.handleSubmit(async (data, event) => {
+    try {
+      await onSubmit(data, event);
+    } catch (error) {
+      methods.setError("root.server", {
+        message:
+          error instanceof Error ? error.message : "Something went wrong.",
+      });
     }
-  }, [resetOnSubmit, formState.isSubmitSuccessful, reset]);
+  });
 
   return (
     <FormProvider value={methods}>
-      <Form className={className} onSubmit={methods.handleSubmit(onSubmit)}>
+      <Form className={className} onSubmit={submit}>
         {children}
       </Form>
     </FormProvider>

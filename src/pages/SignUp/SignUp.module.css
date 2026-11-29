@@ -1,0 +1,9 @@
+@reference "../../index.css";
+
+.form {
+  @apply flex flex-col;
+}
+
+.back {
+  @apply mt-2;
+}

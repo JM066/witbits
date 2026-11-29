@@ -27,7 +27,7 @@ export default defineConfig({
             },
             {
               name: "vendor",
-              // react-hook-form is only used by the lazy Profile route, so let it ship with that chunk.
+              // react-hook-form is only used by the lazy form routes, so let it ship with them.
               test: /node_modules[\\/](?!react-hook-form[\\/])/,
               priority: 10,
             },

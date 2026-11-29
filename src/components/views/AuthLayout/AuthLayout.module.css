@@ -1,0 +1,14 @@
+@reference "../../../index.css";
+
+.page {
+  @apply mx-auto my-8 flex max-w-sm flex-col px-4;
+}
+
+.footer {
+  @apply mt-6 text-center text-sm text-subtle;
+}
+
+/* The link is passed in by the page, so it can't take a class from here. */
+.footer a {
+  @apply font-semibold text-dark underline;
+}

@@ -83,4 +83,4 @@ Vitest + jsdom + Testing Library + MSW (`src/setupTests.js`).
 
 ## Routing
 
-`src/AppRoutes.tsx`: `Layout` (header + `<Outlet />`) wraps `/` (`App`, the card catalog) and `/profile` (lazy-loaded). `react-hook-form` is only used by the Profile page; `vite.config.js` keeps it out of the vendor chunk so it ships with that route.
+`src/AppRoutes.tsx`: `Layout` (header + `<Outlet />`) wraps `/` (`App`, the card catalog), `/login` and `/signup` (both lazy-loaded). `react-hook-form` is only used by the Login and SignUp pages; `vite.config.js` keeps it out of the vendor chunk so it ships with those routes.

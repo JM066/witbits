@@ -1,0 +1,13 @@
+@reference "../../../index.css";
+
+.nav {
+  @apply flex min-w-0 items-center gap-3 text-sm sm:gap-4;
+}
+
+.link {
+  @apply font-semibold text-dark hover:underline;
+}
+
+.email {
+  @apply max-w-32 min-w-0 truncate sm:max-w-48;
+}
