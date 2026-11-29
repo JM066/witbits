@@ -12,11 +12,3 @@
 .footer {
   @apply mt-auto flex items-end justify-between gap-3 pt-2;
 }
-
-.tags {
-  @apply m-0 flex min-w-0 list-none flex-wrap gap-1.5 p-0;
-}
-
-.tag {
-  @apply rounded-full bg-primary/40 px-2.5 py-0.5 text-xs font-medium text-dark capitalize;
-}

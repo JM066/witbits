@@ -2,6 +2,7 @@ import { memo, type ReactNode } from "react";
 import classNames from "classnames";
 import styles from "./Content.module.css";
 import Text from "@/shared/components/Text";
+import TagList from "@/shared/components/TagList";
 
 interface Props {
   title: string;
@@ -21,13 +22,10 @@ function Content({ title, description, categories, action, className }: Props) {
         text={description}
       />
       <div className={styles.footer}>
-        <ul className={styles.tags} aria-label="Categories">
-          {categories.map((category) => (
-            <li key={category} className={styles.tag}>
-              {category.replace(/-/g, " ")}
-            </li>
-          ))}
-        </ul>
+        <TagList
+          label="Categories"
+          tags={categories.map((category) => category.replace(/-/g, " "))}
+        />
         {action}
       </div>
     </div>

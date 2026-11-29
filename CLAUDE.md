@@ -52,8 +52,10 @@ Import components by folder: `@/shared/components/Button`.
 
 `src/api/*` → `src/hooks/api/*` → components.
 
-- `src/api/*`: plain async functions that call Supabase and `throw new Error(...)` on failure. They take an optional `signal` and forward it with `.abortSignal(signal)`.
-- `src/hooks/api/*`: TanStack Query hooks wrapping those functions. Query keys: `["cards"]`, `["my-likes"]`.
+- `src/api/types.ts`: the backend contract, one interface per domain (`CardsApi`, `LikesApi`), using app types only so the backend can be swapped.
+- `src/api/<domain>.ts`: one object per domain implementing its interface (`export const cardsApi: CardsApi = {...}`). Reads forward `signal` with `.abortSignal(signal)`. Only `src/api/*` and `src/lib/supabase.ts` may import the Supabase client.
+- `src/hooks/api/*`: TanStack Query hooks calling those objects (`cardsApi.getCards({ signal })`). Query keys: `["cards"]`, `["my-likes"]`.
+- Adding an endpoint: use the `/new-api-hook` skill. Changing tables, policies or triggers: use the `/schema-change` skill.
 - `src/lib/supabase.ts`: the single Supabase client. Its custom `fetch` adds an 8s timeout to every request, so API functions should not add their own.
 - QueryClient defaults are in `src/main.tsx` (`retry: 1`, `staleTime` 30 min).
 - Errors: `useCards` throws to the error boundary in `App.tsx` (`ErrorFallback` with Retry) only when there is no cached data.

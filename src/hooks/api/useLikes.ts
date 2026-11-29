@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { getMyLikedCardIds, likeCard, unlikeCard } from "@api/likes";
+import { likesApi } from "@api/likes";
 
 const MY_LIKES_KEY = ["my-likes"];
 const CARDS_KEY = ["cards"];
@@ -8,7 +8,7 @@ const TOGGLE_LIKE_KEY = ["toggle-like"];
 export function useMyLikes() {
   return useQuery({
     queryKey: MY_LIKES_KEY,
-    queryFn: ({ signal }) => getMyLikedCardIds({ signal }),
+    queryFn: ({ signal }) => likesApi.getMyLikedCardIds({ signal }),
     select: (ids) => new Set(ids),
   });
 }
@@ -24,7 +24,7 @@ export function useToggleLike() {
   return useMutation({
     mutationKey: TOGGLE_LIKE_KEY,
     mutationFn: ({ cardId, liked }: ToggleLike) =>
-      liked ? unlikeCard(cardId) : likeCard(cardId),
+      liked ? likesApi.unlikeCard(cardId) : likesApi.likeCard(cardId),
 
     // Update the heart and the count immediately; roll back if the request fails.
     onMutate: async ({ cardId, liked }) => {
