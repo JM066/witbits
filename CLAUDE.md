@@ -6,7 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Witbits** is a Vite + React 19 + TypeScript app (React Router, TanStack Query, react-hook-form) backed by Supabase, styled with Tailwind CSS v4 and CSS Modules.
 
-Scripts: `npm run dev`, `npm test`, `npm run type-check`, `npm run lint`, `npm run build`.
+Scripts: `npm run dev`, `npm test`, `npm run type-check`, `npm run lint`, `npm run format` (Prettier, default settings), `npm run build`.
+
+A Stop hook (`.claude/hooks/format-and-typecheck.sh`) formats changed files and type-checks at the end of each turn; type errors are sent back to Claude to fix.
 
 ## Commands
 

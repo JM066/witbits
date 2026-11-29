@@ -33,7 +33,9 @@ export const likesApi: LikesApi = {
   async likeCard(cardId) {
     await ensureSession();
     // user_id defaults to auth.uid() in the database.
-    const { error } = await supabase.from("card_likes").insert({ card_id: cardId });
+    const { error } = await supabase
+      .from("card_likes")
+      .insert({ card_id: cardId });
     if (error && error.code !== ALREADY_LIKED) {
       throw new Error(`Failed to like card: ${error.message}`);
     }
