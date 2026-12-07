@@ -1,7 +1,6 @@
 ---
 name: schema-change
 description: Change the Witbits Supabase database (tables, columns, RLS policies, triggers, functions) - applies a migration to the live project and records it in supabase/schema.sql.
-disable-model-invocation: true
 ---
 
 # Change the database schema
